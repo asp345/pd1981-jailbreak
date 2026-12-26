@@ -115,3 +115,10 @@ cd /data/local/tmp && ./ksu -c id     # uid=0(root) gid=0(root)
 - 성공 후 `gl34` 자전(spin) 프로세스들이 CPU 를 태운다 → KSU Live 후 반드시 정리
   (`ksu_jb.sh` 마지막 단계에 포함; load avg 22 → 8).
 - 자기 기기 / 합법적 보안 연구 전용. 벽돌·데이터 손실 가능성 있음.
+
+## 라이선스 / 출처
+
+- `src/gl34.c` 는 [Ywbjxk/iQOO-Neo3-temp-root](https://github.com/Ywbjxk/iQOO-Neo3-temp-root) (MIT, © 2026 Ywbjxk) 의
+  `exploit/src/gl_pd1981.c` 를 기반으로 한 파생물이며, 원 라이선스(MIT)를 따른다.
+- `prebuilt/ksu_dev_ok_34.ko` 는 같은 레포 릴리즈의 `ksu_dev_ok.ko` 에 .34 CRC 패치를 적용한 것.
+- 그 외 문서·스크립트·도구는 이 작업에서 작성. 참고자료 전체 목록은 [docs/references.md](docs/references.md).
