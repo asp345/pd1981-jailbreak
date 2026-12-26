@@ -43,11 +43,16 @@ SE=$(cat /sys/module/module/parameters/sig_enforce 2>/dev/null)
 say "sig_enforce readback = $SE"
 if [ "$SE" != "N" ]; then say "FAIL: sig_enforce not zero"; exit 4; fi
 
-# 3) capw-root -> caps daemon
+# 3) capw-root -> caps daemon   (same-boot retry: floff picks another zero area of our kernel stack)
 say "3/6 capw-root daemon"
-(setsid $D/gl34 --capw-root --capw-daemon --capval 2 --attempts 1 --stackfl --log $D/c1.log </dev/null >/dev/null 2>&1 &)
-sleep 22
-if ! $D/sud --status >/dev/null 2>&1; then
+CAPW_OK=0
+for CFG in 0 0x800 0x1000 0x1800; do
+  say "   capw try floff=$CFG"
+  (setsid $D/gl34 --capw-root --capw-daemon --capval 2 --attempts 1 --stackfl --floff $CFG --log $D/c1.log </dev/null >/dev/null 2>&1 &)
+  sleep 22
+  if $D/sud --status >/dev/null 2>&1; then CAPW_OK=1; break; fi
+done
+if [ "$CAPW_OK" != "1" ]; then
   say "MISS capw (need reboot)"; exit 6
 fi
 say "daemon OK: $($D/sud -c id 2>&1 | head -1)"

@@ -28,7 +28,9 @@ adb wait-for-device → sys.boot_completed=1 대기 → adb shell sh /data/local
 
 - 1번 판정은 **euidw(permissive) 이후에만** 가능: Enforcing 상태에서 sysfs 는 `Permission denied`.
 - `sig_enforce` 는 1일 때 sysfs 쓰기가 EROFS(vivo 패치) → `--raw` 메모리 쓰기가 필수.
-- miss(ETIMEDOUT) 후 PI 체인이 오염됨 → 같은 boot 재시도는 권장 안 함 → reboot 후 재시도.
+- **capw-root 는 같은 boot 에서 재시도 가능**: `ksu_jb.sh` 가 floff `0 / 0x800 / 0x1000 / 0x1800`
+  로 최대 4회 시도 (커널 스택 제로 영역의 다른 위치). 실측: floff=0 미스 → 0x800 hit.
+- `--raw`/`--euidw` 미스는 reboot 후 재시도 (스크립트 exit 4/5).
 
 ## 성공 후 cleanup (중요)
 

@@ -24,6 +24,10 @@ CVE-2026-43499 (GhostLock) 으로 임시 root 를 얻고, KernelSU LKM 을 late-
 전체 자동화: [`scripts/ksu_jb.sh`](scripts/ksu_jb.sh) (기기에서) /
 [`scripts/auto_root.bat`](scripts/auto_root.bat) (PC 에서, 실패 시 자동 reboot 후 재시도).
 
+**원버튼 앱 (Shizuku)**: [`prebuilt/PD1981-JB.apk`](prebuilt/PD1981-JB.apk) — 앱에서 **② 실행** 한 번.
+앱 단독은 SELinux 가 막고(neverallow: untrusted_app 의 selinuxfs 쓰기·perf_event) Shizuku(shell)를 거친다.
+매 부팅: Shizuku 시작 → 앱 → ② 실행. 자세히: [`docs/app.md`](docs/app.md)
+
 ## 디렉터리
 
 ```
@@ -34,7 +38,10 @@ pd1981-jailbreak/
 │   ├── exploit.md                GhostLock 체인 + .34 오프셋 차이 + --stackfl 패치
 │   ├── kernelsu-jailbreak.md     KernelSU late-load: CRC 패치, syms34, ksud, 매니저
 │   ├── reliability.md            매 boot / 자동 루프 / cleanup
+│   ├── app.md                    원버튼 앱 (Shizuku) + Shizuku 세팅 + 실측
 │   └── references.md             참고자료 링크
+├── app/                          PD1981 JB (Shizuku 원버튼 앱)
+│   ├── AndroidManifest.xml · src/ · build.sh · assets/ · README.md
 ├── scripts/
 │   ├── ksu_jb.sh                 재부팅 후 체인 전체 실행 (기기)
 │   ├── auto_root.bat             PC 루프: 실패하면 adb reboot 후 재시도
@@ -54,7 +61,8 @@ pd1981-jailbreak/
 │   ├── gl34                      익스플로잇 (aarch64 static, NDK r28c)
 │   ├── sud                       capw 데몬 클라이언트
 │   ├── ksu_dev_ok_34.ko          .34 CRC 패치된 KernelSU 모듈
-│   └── syms34.txt                .34 심볼 주소 152개
+│   ├── syms34.txt                .34 심볼 주소 152개
+│   └── PD1981-JB.apk             Shizuku 원버튼 앱 (com.pd1981.jb)
 └── data/
     ├── symbols_34_key.txt        .34 핵심 심볼 20개
     ├── symbols_34_full.txt       .34 전체 심볼 106,085개 (vmlinux_34.elf 에서)
@@ -69,7 +77,8 @@ b7267995bef3d56e37384ef42e05f49f  prebuilt/gl34
 74f50532bea70ed1618fe76d0d1ba7fc  prebuilt/sud
 fe4c62f1afe4fe3ac2142ebe0e1b1121  prebuilt/syms34.txt
 c659c20e201dfbc190891b40bf86c727  src/gl34.c
-0b69c33a4879bb8092db44a24d05dc93  scripts/ksu_jb.sh
+2068623697aab8c40dbcc5a7659919c1  scripts/ksu_jb.sh
+4beb2a97005bbafceefe42cf55014c45  prebuilt/PD1981-JB.apk
 ```
 
 ## 기기에 필요한 것 (전부 /data/local/tmp)
