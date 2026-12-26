@@ -39,6 +39,7 @@ pd1981-jailbreak/
 │   ├── kernelsu-jailbreak.md     KernelSU late-load: CRC 패치, syms34, ksud, 매니저
 │   ├── reliability.md            매 boot / 자동 루프 / cleanup
 │   ├── app.md                    원버튼 앱 (Shizuku) + Shizuku 세팅 + 실측
+│   ├── ota-block.md              OTA 차단 (시스템 버전 8.17.34 고정)
 │   └── references.md             참고자료 링크
 ├── app/                          PD1981 JB (Shizuku 원버튼 앱)
 │   ├── AndroidManifest.xml · src/ · build.sh · assets/ · README.md
